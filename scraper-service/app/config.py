@@ -24,6 +24,14 @@ class Settings(BaseSettings):
     port: int = 3011
     debug: bool = False
 
+    # --- Spotify ---
+    # Persisted-query hash of the web player's `fetchPlaylist` GraphQL
+    # operation. Spotify rotates it occasionally; override via env when the
+    # scraper logs that pagination failed and it fell back to 100 tracks.
+    spotify_fetch_playlist_hash: str = (
+        "bb67e0af06e8d6f52b531f97468ee4acd44cd0f82b988e15c2ea47b1148efc77"
+    )
+
     # --- CORS ---
     cors_origins: str = "*"
 
